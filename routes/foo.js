@@ -1485,7 +1485,8 @@ router.get('/api/dashboard/mnt_regActual', authenticate, async (req, res) => {
         const pool = await getMssqlPool();
         const result = await pool.request().input('monthParam', parseInt(parsedMonth))
             .input('yearParam', parseInt(parsedYear)).query(`SELECT COUNT(*) as 'total_reg_month'
-    FROM [DM_BRONZE].[CRKPI].[CRMDB_New_Car_Reg]
+    --FROM [DM_BRONZE].[CRKPI].[CRMDB_New_Car_Reg]
+    FROM [DM_SILVER].[CRKPI].[New_Car_Reg]
     WHERE MONTH(REG_DATE) = @monthParam
       AND YEAR(REG_DATE) = @yearParam
       AND REG_DATE < CAST(GETDATE() AS DATE)   -- exclude today
